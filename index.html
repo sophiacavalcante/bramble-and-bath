@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bramble & Bath — Portfolio project by Sophia Cavalcante</title>
+<meta name="description" content="A complete digital solution for an independent dog groomer: premium landing page and studio dashboard. Portfolio project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #F7F2EA; color: #1D2420; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 72px 24px; }
+  .eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #B5552F; }
+  h1 { font-family: Fraunces, Georgia, serif; color: #1F3B2D; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 12px 0 16px; }
+  .lead { font-size: 1.15rem; color: #59615B; max-width: 60ch; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 48px 0; }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+  a.card { display: block; text-decoration: none; color: inherit; background: #FFFDF9; border: 1px solid rgba(31,59,45,.1); border-radius: 22px; padding: 32px; transition: transform .15s, box-shadow .15s; }
+  a.card:hover { transform: translateY(-3px); box-shadow: 0 18px 50px -24px rgba(31,59,45,.4); }
+  a.card:focus-visible { outline: 3px solid #B5552F; outline-offset: 3px; }
+  .card h2 { font-family: Fraunces, Georgia, serif; color: #1F3B2D; margin: 0 0 8px; font-size: 1.5rem; }
+  .card p { color: #59615B; margin: 0 0 18px; }
+  .go { color: #B5552F; font-weight: 600; }
+  .docs { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  .docs a { color: #1F3B2D; font-weight: 500; }
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(31,59,45,.12); color: #59615B; font-size: .9rem; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="eyebrow">Portfolio project · AI &amp; Software Solutions for Small Businesses</span>
+    <h1>Bramble &amp; Bath</h1>
+    <p class="lead">A complete digital solution for an independent dog groomer in Hampshire, UK — designed around the real weekly problems of the business and its customers: missed calls, quiet Mondays, forgotten rebookings and no-shows.</p>
+
+    <div class="cards">
+      <a class="card" href="landing/">
+        <h2>Landing page</h2>
+        <p>Premium, mobile-first website that answers dog owners’ worries and takes booking requests 24/7.</p>
+        <span class="go">View live demo →</span>
+      </a>
+      <a class="card" href="dashboard/">
+        <h2>Studio dashboard</h2>
+        <p>KPIs, hand-built charts and plain-English insights that tell the owner what to do this week.</p>
+        <span class="go">View live demo →</span>
+      </a>
+    </div>
+
+    <div class="docs">
+      <a href="https://github.com/sophiacavalcante/bramble-and-bath/blob/main/docs/landing-page-concept.md">Landing page concept</a>
+      <a href="https://github.com/sophiacavalcante/bramble-and-bath/blob/main/docs/dashboard-concept.md">Dashboard concept</a>
+      <a href="https://github.com/sophiacavalcante/bramble-and-bath">Source code on GitHub</a>
+    </div>
+
+    <footer>Built by Sophia Cavalcante · Bramble &amp; Bath is a fictional business; reviews and figures are sample data.</footer>
+  </main>
+</body>
+</html>

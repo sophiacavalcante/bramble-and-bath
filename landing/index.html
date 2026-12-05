@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bramble & Bath — Calm, one-to-one dog grooming in Rowlands Castle, Hampshire</title>
+<meta name="description" content="One dog at a time in a quiet countryside studio. Gentle, cage-free dog grooming in Rowlands Castle, serving Havant, Emsworth and Horndean.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1F3B2D;
+    --green-2: #2E5240;
+    --cream: #F7F2EA;
+    --sand: #E9DCC7;
+    --sand-2: #F0E6D6;
+    --terracotta: #B5552F;
+    --terracotta-dark: #96441F;
+    --ink: #1D2420;
+    --muted: #59615B;
+    --white: #FFFDF9;
+    --radius: 22px;
+    --shadow: 0 18px 50px -24px rgba(31, 59, 45, .35);
+    --max: 1160px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; font-size: 17px; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.12; color: var(--green); margin: 0 0 .5em; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+  h3 { font-size: 1.3rem; }
+  p { margin: 0 0 1em; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { padding: 96px 0; }
+  .eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 14px; display: block; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 40ch; }
+  .center { text-align: center; }
+  .center .lead { margin-left: auto; margin-right: auto; }
+  :focus-visible { outline: 3px solid var(--terracotta); outline-offset: 3px; border-radius: 6px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 26px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, background .15s; font-family: inherit; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--terracotta); color: #fff; }
+  .btn-primary:hover { background: var(--terracotta-dark); }
+  .btn-ghost { border-color: var(--green); color: var(--green); background: transparent; }
+  .btn-ghost:hover { background: var(--green); color: var(--cream); }
+  .btn-sm { min-height: 42px; padding: 0 20px; font-size: .95rem; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(247, 242, 234, .88); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(31,59,45,.08); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: Fraunces, serif; font-size: 1.35rem; font-weight: 600; color: var(--green); }
+  .logo svg { width: 34px; height: 34px; }
+  .nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; font-weight: 500; color: var(--muted); font-size: .95rem; }
+  .nav ul a:hover { color: var(--green); }
+  @media (max-width: 860px) { .nav ul { display: none; } }
+
+  /* Hero */
+  .hero { padding: 64px 0 88px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0 28px; }
+  .micro { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .92rem; color: var(--muted); padding: 0; margin: 0; list-style: none; }
+  .micro li { display: flex; align-items: center; gap: 7px; }
+  .micro svg { width: 17px; height: 17px; color: var(--green-2); flex: none; }
+  .stars { color: #C98A1B; letter-spacing: 1px; }
+  .hero-art { position: relative; }
+  .arch { aspect-ratio: 4 / 5; border-radius: 260px 260px var(--radius) var(--radius); background: linear-gradient(165deg, #DCCBB0 0%, #E9DCC7 55%, #F3EADC 100%); overflow: hidden; position: relative; box-shadow: var(--shadow); }
+  .arch svg { position: absolute; inset: auto 0 0 0; width: 100%; height: auto; }
+  .float-card { position: absolute; background: var(--white); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-size: .9rem; }
+  .float-card strong { display: block; color: var(--green); }
+  .float-card span { color: var(--muted); font-size: .82rem; }
+  .fc-1 { left: -36px; bottom: 70px; }
+  .fc-2 { right: -18px; top: 48px; }
+  .dot { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--sand-2); flex: none; }
+  .dot svg { width: 20px; height: 20px; color: var(--green); }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { max-width: 420px; margin: 0 auto; width: 100%; }
+    .fc-1 { left: -8px; } .fc-2 { right: -8px; }
+  }
+
+  /* Trust strip */
+  .trust { background: var(--green); color: var(--cream); padding: 26px 0; }
+  .trust ul { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 14px 32px; list-style: none; margin: 0; padding: 0; font-weight: 500; font-size: .96rem; }
+  .trust li { display: flex; gap: 10px; align-items: center; }
+  .trust svg { width: 20px; height: 20px; color: #D9B98C; }
+
+  /* Cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+  .card { background: var(--white); border-radius: var(--radius); padding: 32px; border: 1px solid rgba(31,59,45,.07); }
+  .card p { color: var(--muted); margin: 0; }
+  .icon-badge { width: 52px; height: 52px; border-radius: 16px; background: var(--sand-2); display: grid; place-items: center; margin-bottom: 20px; }
+  .icon-badge svg { width: 26px; height: 26px; color: var(--terracotta); }
+
+  /* Way */
+  .way { background: var(--sand-2); }
+  .way-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+  .way-list { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+  .way-list h3 { font-size: 1.12rem; margin-bottom: .3em; }
+  .way-list p { color: var(--muted); font-size: .97rem; margin: 0; }
+  .num { font-family: Fraunces, serif; color: var(--terracotta); font-size: 1rem; font-weight: 600; display: block; margin-bottom: 6px; }
+  @media (max-width: 860px) { .way-grid, .way-list { grid-template-columns: 1fr; gap: 28px; } }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
+  @media (max-width: 860px) { .services { grid-template-columns: 1fr; } }
+  .service { background: var(--white); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; border: 1px solid rgba(31,59,45,.07); }
+  .service.featured { border: 2px solid var(--green); position: relative; }
+  .tag { position: absolute; top: -13px; left: 28px; background: var(--green); color: var(--cream); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+  .service p { color: var(--muted); }
+  .prices { display: flex; gap: 10px; margin: 6px 0 24px; flex-wrap: wrap; }
+  .price { flex: 1; min-width: 90px; background: var(--cream); border-radius: 14px; padding: 12px 14px; text-align: center; }
+  .price small { display: block; color: var(--muted); font-size: .8rem; }
+  .price b { font-family: Fraunces, serif; font-size: 1.5rem; color: var(--green); font-weight: 600; }
+  .service .btn { margin-top: auto; align-self: flex-start; }
+  .note { margin-top: 28px; text-align: center; color: var(--muted); font-size: .95rem; }
+
+  /* Steps */
+  .steps { counter-reset: s; }
+  .step-num { width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: var(--cream); display: grid; place-items: center; font-family: Fraunces, serif; font-size: 1.2rem; margin-bottom: 18px; }
+
+  /* Reviews */
+  .reviews { background: var(--green); color: var(--cream); }
+  .reviews h2 { color: var(--cream); }
+  .reviews .lead { color: #C9D3CC; }
+  .review { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius); padding: 32px; }
+  .review blockquote { margin: 0 0 20px; font-family: Fraunces, serif; font-size: 1.18rem; line-height: 1.45; }
+  .review cite { font-style: normal; color: #C9D3CC; font-size: .92rem; }
+  .sample { font-size: .78rem; color: #A9B8AE; margin-top: 28px; text-align: center; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; }
+  .portrait { aspect-ratio: 1; border-radius: 50% 50% var(--radius) 50%; background: linear-gradient(140deg, #CDB89A, #E9DCC7); display: grid; place-items: center; overflow: hidden; }
+  .portrait svg { width: 70%; }
+  .signature { font-family: Fraunces, serif; font-style: italic; font-size: 1.4rem; color: var(--terracotta); }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } .portrait { max-width: 300px; } }
+
+  /* FAQ */
+  .faq { max-width: 780px; margin: 40px auto 0; }
+  details { background: var(--white); border-radius: 16px; margin-bottom: 12px; border: 1px solid rgba(31,59,45,.07); }
+  summary { cursor: pointer; padding: 20px 56px 20px 24px; font-weight: 600; color: var(--green); list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; font-weight: 400; color: var(--terracotta); }
+  details[open] summary::after { content: "–"; }
+  details p { padding: 0 24px 20px; margin: 0; color: var(--muted); }
+
+  /* Booking */
+  .booking { background: var(--sand-2); }
+  .booking-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; }
+  @media (max-width: 900px) { .booking-grid { grid-template-columns: 1fr; } }
+  form { background: var(--white); border-radius: 28px; padding: 36px; box-shadow: var(--shadow); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } form { padding: 24px; } }
+  .field { margin-bottom: 18px; }
+  label, legend { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; color: var(--ink); }
+  .opt { font-weight: 400; color: var(--muted); }
+  input, select, textarea { width: 100%; font: inherit; font-size: 1rem; padding: 13px 14px; border-radius: 12px; border: 1.5px solid #D6CCBC; background: var(--cream); color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(31,59,45,.15); }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E; }
+  .err { color: #B3261E; font-size: .85rem; margin-top: 4px; display: none; }
+  fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .sizes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .sizes label { margin: 0; text-align: center; padding: 12px 6px; border-radius: 12px; border: 1.5px solid #D6CCBC; cursor: pointer; font-weight: 500; background: var(--cream); }
+  .sizes label small { display: block; color: var(--muted); font-weight: 400; font-size: .78rem; }
+  .sizes input:checked + label { border-color: var(--green); background: var(--green); color: var(--cream); }
+  .sizes input:checked + label small { color: #C9D3CC; }
+  .sizes input:focus-visible + label { outline: 3px solid var(--terracotta); outline-offset: 2px; }
+  form .btn { width: 100%; margin-top: 6px; }
+  .form-note { text-align: center; font-size: .88rem; color: var(--muted); margin: 12px 0 0; }
+  .success { display: none; text-align: center; padding: 40px 10px; }
+  .success .dot { width: 64px; height: 64px; margin: 0 auto 18px; background: var(--green); }
+  .success .dot svg { color: var(--cream); width: 30px; height: 30px; }
+  .contact-list { list-style: none; padding: 0; margin: 28px 0 0; }
+  .contact-list li { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .contact-list svg { width: 20px; height: 20px; color: var(--terracotta); flex: none; }
+
+  /* Footer */
+  footer { background: #17291F; color: #C9D3CC; padding: 64px 0 32px; font-size: .95rem; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+  footer h3 { color: var(--cream); font-size: 1.05rem; font-family: Inter, sans-serif; }
+  footer .logo { color: var(--cream); margin-bottom: 14px; }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  footer li { margin-bottom: 8px; }
+  .legal { border-top: 1px solid rgba(255,255,255,.1); margin-top: 48px; padding-top: 24px; font-size: .82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
+
+  /* Mobile booking bar */
+  .mobile-bar { display: none; }
+  @media (max-width: 760px) {
+    .mobile-bar { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; position: fixed; bottom: 0; left: 0; right: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--white); box-shadow: 0 -8px 24px rgba(0,0,0,.08); z-index: 60; }
+    .mobile-bar .btn { min-height: 48px; padding: 0 10px; }
+    body { padding-bottom: 72px; }
+    .nav .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6" cy="9.5" rx="2.1" ry="2.7"/><ellipse cx="10" cy="5.6" rx="2.1" ry="2.7"/><ellipse cx="14.3" cy="5.6" rx="2.1" ry="2.7"/><ellipse cx="18.2" cy="9.5" rx="2.1" ry="2.7"/><path d="M12.1 11c-3 0-6 3.6-6 6.3 0 1.8 1.4 2.7 3 2.7 1.3 0 2-.6 3-.6s1.7.6 3 .6c1.6 0 3-.9 3-2.7 0-2.7-3-6.3-6-6.3z"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z M8.8 12l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7.6 4.3 4.3 0 0119.5 10c0 5.6-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M12 5v14M16 5v14"/><path d="M3 3l18 18" stroke-width="2"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 4h2.6l1.4 4-2 1.3a10.5 10.5 0 006.1 6.1l1.3-2 4 1.4v2.6a2 2 0 01-2.2 2A16 16 0 014.6 6.2 2 2 0 016.6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.3" r="3.3"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14m0 0l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20.5a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 18.5l1.2-3.6A7.8 7.8 0 1112 19.8a8 8 0 01-3.9-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<a href="#main" class="btn btn-primary btn-sm" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Bramble & Bath home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1F3B2D"/><use href="#i-paw" x="7" y="7" width="20" height="20" style="color:#E9DCC7"/></svg>
+      Bramble &amp; Bath
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="#book" class="btn btn-primary btn-sm">Book a groom</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">One-to-one dog grooming · Rowlands Castle, Hampshire</span>
+      <h1>Calm, careful grooming for happy Hampshire dogs.</h1>
+      <p class="lead">One dog at a time in a quiet countryside studio — no cages, no long waits, just a gentle groom and a dog who’s glad to see you.</p>
+      <div class="hero-ctas">
+        <a href="#book" class="btn btn-primary">Check availability</a>
+        <a href="#prices" class="btn btn-ghost">See prices</a>
+      </div>
+      <ul class="micro">
+        <li><span class="stars" aria-hidden="true">★★★★★</span> 4.9 on Google</li>
+        <li><svg><use href="#i-shield"/></svg> Fully insured</li>
+        <li><svg><use href="#i-clock"/></svg> Ready in about 2 hours</li>
+      </ul>
+    </div>
+
+    <div class="hero-art">
+      <!-- Illustration placeholder: replace with the client's best "after groom" photo -->
+      <div class="arch" role="img" aria-label="Illustration of a freshly groomed, happy dog">
+        <svg viewBox="0 0 400 500" aria-hidden="true">
+          <circle cx="320" cy="90" r="46" fill="#F7F2EA" opacity=".6"/>
+          <path d="M0 360 C80 320 150 340 220 330 C300 318 350 300 400 310 V500 H0z" fill="#C9B394" opacity=".55"/>
+          <path d="M0 410 C90 380 170 400 260 388 C320 380 370 372 400 378 V500 H0z" fill="#2E5240" opacity=".9"/>
+          <!-- dog -->
+          <g transform="translate(110 150)">
+            <ellipse cx="92" cy="268" rx="96" ry="14" fill="#1F3B2D" opacity=".25"/>
+            <path d="M40 260 C30 200 40 150 92 140 C144 150 154 200 144 260z" fill="#F3E9D9"/>
+            <path d="M58 262 v-40 M126 262 v-40" stroke="#E2D2BA" stroke-width="22" stroke-linecap="round"/>
+            <circle cx="92" cy="96" r="70" fill="#F7EFE3"/>
+            <path d="M28 70 C0 80 -4 150 22 170 C44 160 48 110 40 80z" fill="#C79A6B"/>
+            <path d="M156 70 C184 80 188 150 162 170 C140 160 136 110 144 80z" fill="#C79A6B"/>
+            <circle cx="66" cy="34" r="20" fill="#FBF6EE"/><circle cx="92" cy="26" r="22" fill="#FBF6EE"/><circle cx="118" cy="34" r="20" fill="#FBF6EE"/>
+            <ellipse cx="92" cy="122" rx="34" ry="26" fill="#FBF6EE"/>
+            <circle cx="68" cy="94" r="6.5" fill="#1D2420"/><circle cx="116" cy="94" r="6.5" fill="#1D2420"/>
+            <circle cx="70" cy="92" r="2" fill="#fff"/><circle cx="118" cy="92" r="2" fill="#fff"/>
+            <ellipse cx="92" cy="112" rx="11" ry="8" fill="#1D2420"/>
+            <path d="M82 128 Q92 138 102 128" stroke="#1D2420" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M60 162 Q92 180 124 162 L120 176 Q92 192 64 176z" fill="#B5552F"/>
+            <circle cx="92" cy="184" r="7" fill="#D9B98C"/>
+          </g>
+        </svg>
+      </div>
+      <div class="float-card fc-1" aria-hidden="true">
+        <div class="dot"><svg><use href="#i-camera"/></svg></div>
+        <div><strong>Bella is ready! 📸</strong><span>Photo sent · 11:42</span></div>
+      </div>
+      <div class="float-card fc-2" aria-hidden="true">
+        <div class="dot"><svg><use href="#i-cage"/></svg></div>
+        <div><strong>Cage-free</strong><span>One dog at a time</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <ul class="wrap">
+    <li><svg><use href="#i-shield"/></svg> Fully insured</li>
+    <li><svg><use href="#i-check"/></svg> Level 3 qualified groomer</li>
+    <li><svg><use href="#i-paw"/></svg> 600+ happy grooms a year</li>
+    <li><svg><use href="#i-heart"/></svg> Senior &amp; anxious dogs welcome</li>
+  </ul>
+</div>
+
+<!-- PAIN -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">We get it</span>
+      <h2>Grooming day shouldn’t be stressful<br>— for either of you.</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon-badge"><svg><use href="#i-cage"/></svg></div>
+        <h3>Hours in a cage?</h3>
+        <p>Busy salons often keep dogs waiting all day. We groom one dog at a time, so yours is never left in a crate.</p>
+      </article>
+      <article class="card">
+        <div class="icon-badge"><svg><use href="#i-heart"/></svg></div>
+        <h3>Nervous or older dog?</h3>
+        <p>We go at your dog’s pace, with breaks, gentle handling and quiet tools — longer slots at no extra stress.</p>
+      </article>
+      <article class="card">
+        <div class="icon-badge"><svg><use href="#i-phone"/></svg></div>
+        <h3>Can’t get through by phone?</h3>
+        <p>Request a slot online at any time — even at 10pm. We’ll text you back within 2 working hours.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- THE WAY -->
+<section class="way" id="services">
+  <div class="wrap way-grid">
+    <div>
+      <span class="eyebrow">The Bramble &amp; Bath way</span>
+      <h2>Why owners switch to us</h2>
+      <p class="lead">A small studio, a calm routine and a groomer who knows your dog by name. That’s the difference you’ll notice at pick-up.</p>
+    </div>
+    <div class="way-list">
+      <div><span class="num">01</span><h3>One dog at a time</h3><p>Your dog has the studio — and our attention — all to themselves.</p></div>
+      <div><span class="num">02</span><h3>Gentle, natural products</h3><p>Kind shampoos for sensitive skin, and quiet dryers for nervous ears.</p></div>
+      <div><span class="num">03</span><h3>A photo when they’re ready</h3><p>No guessing. We text you a picture the moment your dog is done.</p></div>
+      <div><span class="num">04</span><h3>A reminder for next time</h3><p>We’ll message you when the next groom is due, before the coat gets matted.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES & PRICES -->
+<section id="prices">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Services &amp; prices</span>
+      <h2>Simple, honest prices</h2>
+      <p class="lead">No hidden extras. If your dog’s coat needs more time, we’ll always tell you before we start.</p>
+    </div>
+    <div class="services">
+      <article class="service featured">
+        <span class="tag">Most popular</span>
+        <h3>Full Groom</h3>
+        <p>Bath, blow-dry, full haircut, nails, ears and hygiene trim.</p>
+        <div class="prices">
+          <div class="price"><small>Small</small><b>£45</b></div>
+          <div class="price"><small>Medium</small><b>£55</b></div>
+          <div class="price"><small>Large</small><b>£70</b></div>
+        </div>
+        <a href="#book" class="btn btn-primary btn-sm" data-service="Full Groom">Book this service</a>
+      </article>
+      <article class="service">
+        <h3>Bath &amp; Tidy</h3>
+        <p>Bath, blow-dry, face, feet and tail tidy, plus nails. Perfect between full grooms.</p>
+        <div class="prices">
+          <div class="price"><small>Small</small><b>£35</b></div>
+          <div class="price"><small>Medium</small><b>£42</b></div>
+          <div class="price"><small>Large</small><b>£52</b></div>
+        </div>
+        <a href="#book" class="btn btn-ghost btn-sm" data-service="Bath & Tidy">Book this service</a>
+      </article>
+      <article class="service">
+        <h3>Puppy Introduction</h3>
+        <p>A short, playful first visit for puppies under 6 months — so grooming feels fun for life.</p>
+        <div class="prices"><div class="price"><small>Any size</small><b>£25</b></div></div>
+        <a href="#book" class="btn btn-ghost btn-sm" data-service="Puppy Introduction">Book this service</a>
+      </article>
+      <article class="service">
+        <h3>Nail &amp; Paw Care</h3>
+        <p>Nail trim, paw-pad tidy and a soothing paw balm. No appointment stress — just 15 minutes.</p>
+        <div class="prices"><div class="price"><small>Any size</small><b>£12</b></div></div>
+        <a href="#book" class="btn btn-ghost btn-sm" data-service="Nail & Paw Care">Book this service</a>
+      </article>
+    </div>
+    <p class="note">Hand-stripping available on request · Mondays: quieter “puppy &amp; senior” sessions</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">How booking works</span>
+      <h2>Three easy steps</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="step-num">1</div><h3>Request a slot</h3><p>Choose your service and preferred day online — it takes under a minute.</p></div>
+      <div class="card"><div class="step-num">2</div><h3>We confirm by text</h3><p>Usually within 2 working hours, with the exact drop-off time.</p></div>
+      <div class="card"><div class="step-num">3</div><h3>Pick up a happy dog</h3><p>Then relax — we’ll remind you when the next groom is due.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" style="color:#D9B98C">Loved by local dogs (and their owners)</span>
+      <h2>★ 4.9 from happy Hampshire owners</h2>
+    </div>
+    <div class="grid-3">
+      <figure class="review" style="margin:0">
+        <blockquote>“The only place our rescue whippet doesn’t shake. She came home calm and smelling amazing.”</blockquote>
+        <figcaption><cite>Sophie · Havant</cite></figcaption>
+      </figure>
+      <figure class="review" style="margin:0">
+        <blockquote>“Clear prices, a photo when he was ready, and a reminder six weeks later. So easy.”</blockquote>
+        <figcaption><cite>James · Emsworth</cite></figcaption>
+      </figure>
+      <figure class="review" style="margin:0">
+        <blockquote>“Hannah was so patient with our 14-year-old spaniel. Worth every penny.”</blockquote>
+        <figcaption><cite>Margaret · Rowlands Castle</cite></figcaption>
+      </figure>
+    </div>
+    <p class="sample">Sample reviews for this portfolio concept.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap about-grid">
+    <!-- Placeholder: replace with a real photo of the groomer with a dog -->
+    <div class="portrait" role="img" aria-label="Portrait placeholder of Hannah, the groomer">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="74" r="38" fill="#F7EFE3"/>
+        <path d="M62 64 C62 30 138 30 138 64 C138 50 120 40 100 42 C80 40 62 50 62 64z" fill="#6B4A33"/>
+        <path d="M30 200 C30 140 60 120 100 120 C140 120 170 140 170 200z" fill="#1F3B2D"/>
+        <path d="M84 120 L100 142 L116 120" fill="none" stroke="#E9DCC7" stroke-width="4"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">Meet your groomer</span>
+      <h2>Hi, I’m Hannah.</h2>
+      <p class="lead" style="max-width:52ch">I opened Bramble &amp; Bath because I wanted grooming to feel calm — for the dogs and for their owners.</p>
+      <p style="color:var(--muted);max-width:56ch">After years in busy salons, I knew there was a gentler way. Every dog gets my full attention, from the first sniff to the final brush. I’m fully insured, Level 3 qualified, and I still get excited every time a nervous dog wags on the way out.</p>
+      <p class="signature">— Hannah</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq">
+      <details><summary>How long does a groom take?</summary><p>About 2 hours for most dogs. Because we groom one dog at a time, there’s no waiting around — we text you a photo when your dog is ready.</p></details>
+      <details><summary>Do you groom anxious or older dogs?</summary><p>Yes, and we love them. We book longer slots with plenty of breaks, and Monday sessions are quieter for puppies and seniors.</p></details>
+      <details><summary>Do you offer hand-stripping?</summary><p>Yes, on request. It’s priced by coat type and condition — just mention it in your booking notes.</p></details>
+      <details><summary>What vaccinations does my dog need?</summary><p>Please make sure your dog’s annual vaccinations are up to date. Puppies are welcome one week after their second vaccination.</p></details>
+      <details><summary>What if I need to cancel?</summary><p>Please give us 48 hours’ notice so we can offer the slot to another dog. Short-notice cancellations may be charged 50%.</p></details>
+      <details><summary>Where do I park?</summary><p>There’s free parking right outside the studio, a two-minute drive from Rowlands Castle village green.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="wrap booking-grid">
+    <div>
+      <span class="eyebrow">Book a groom</span>
+      <h2>Request your appointment</h2>
+      <p class="lead">Tell us a little about your dog and we’ll text you back with available times.</p>
+      <ul class="contact-list">
+        <li><svg><use href="#i-clock"/></svg> Reply within 2 working hours</li>
+        <li><svg><use href="#i-check"/></svg> No payment needed to request</li>
+        <li><svg><use href="#i-chat"/></svg> Prefer to chat? <a href="#" onclick="return false">WhatsApp us</a></li>
+        <li><svg><use href="#i-phone"/></svg> <a href="tel:+440000000000">023 0000 0000</a></li>
+      </ul>
+    </div>
+
+    <form id="booking-form" novalidate aria-describedby="demo-note">
+      <div id="form-fields">
+        <div class="row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" required>
+            <p class="err" id="name-err">Please tell us your name.</p>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            <p class="err" id="phone-err">Please enter a mobile number so we can text you.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="dog">Dog’s name</label>
+            <input id="dog" name="dog" required>
+            <p class="err" id="dog-err">What’s your dog called?</p>
+          </div>
+          <div class="field">
+            <label for="breed">Breed</label>
+            <input id="breed" name="breed" placeholder="e.g. Cockapoo">
+          </div>
+        </div>
+        <fieldset>
+          <legend>Size</legend>
+          <div class="sizes">
+            <input type="radio" name="size" id="s-s" value="Small"><label for="s-s">Small<small>up to 10kg</small></label>
+            <input type="radio" name="size" id="s-m" value="Medium" checked><label for="s-m">Medium<small>10–25kg</small></label>
+            <input type="radio" name="size" id="s-l" value="Large"><label for="s-l">Large<small>25kg+</small></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service">
+              <option>Full Groom</option>
+              <option>Bath &amp; Tidy</option>
+              <option>Puppy Introduction</option>
+              <option>Nail &amp; Paw Care</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="day">Preferred day</label>
+            <select id="day" name="day">
+              <option>Any day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Anything we should know? <span class="opt">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="3" placeholder="e.g. nervous with dryers, 12 years old"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send booking request</button>
+        <p class="form-note">No payment needed. We’ll confirm by text within 2 working hours.</p>
+        <p class="form-note" id="demo-note" style="font-size:.78rem">Portfolio demo — no data is sent or stored.</p>
+      </div>
+      <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
+        <div class="dot"><svg><use href="#i-check"/></svg></div>
+        <h3>Thank you!</h3>
+        <p style="color:var(--muted)">We’ll text you soon to confirm a time for <strong id="dog-name">your dog</strong>. 🐾</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#E9DCC7"/><use href="#i-paw" x="7" y="7" width="20" height="20" style="color:#1F3B2D"/></svg>Bramble &amp; Bath</a>
+        <p style="max-width:34ch">Calm, one-to-one dog grooming in Rowlands Castle. Serving Havant, Emsworth, Horndean and Waterlooville.</p>
+      </div>
+      <div>
+        <h3>Opening hours</h3>
+        <ul><li>Mon–Fri · 8:30–17:00</li><li>Saturday · 8:30–15:00</li><li>Sunday · Closed</li></ul>
+      </div>
+      <div>
+        <h3>Find us</h3>
+        <ul><li>Rowlands Castle, Hampshire</li><li><a href="tel:+440000000000">023 0000 0000</a></li><li><a href="#book">Book online</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Bramble &amp; Bath · Privacy notice (UK GDPR)</span>
+      <span>Fictional business — portfolio concept. Not a real company.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+440000000000" class="btn btn-ghost">Call</a>
+  <a href="#book" class="btn btn-primary">Book a groom</a>
+</div>
+
+<script>
+  // "Book this service" pre-selects the service in the form
+  document.querySelectorAll('[data-service]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('service').value = btn.dataset.service;
+    });
+  });
+
+  // Booking form validation (demo: nothing is sent)
+  const form = document.getElementById('booking-form');
+  const required = ['name', 'phone', 'dog'];
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let firstInvalid = null;
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      let ok = el.value.trim().length > 0;
+      if (id === 'phone') ok = /^[+\d][\d\s()-]{8,}$/.test(el.value.trim());
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      el.setAttribute('aria-describedby', id + '-err');
+      document.getElementById(id + '-err').style.display = ok ? 'none' : 'block';
+      if (!ok && !firstInvalid) firstInvalid = el;
+    });
+    if (firstInvalid) { firstInvalid.focus(); return; }
+    document.getElementById('dog-name').textContent = document.getElementById('dog').value.trim();
+    document.getElementById('form-fields').style.display = 'none';
+    const s = document.getElementById('success');
+    s.style.display = 'block';
+    s.focus();
+  });
+</script>
+</body>
+</html>

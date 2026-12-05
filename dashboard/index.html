@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bramble & Bath — Studio Dashboard (portfolio demo)</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #F4F0E8;
+    --surface-1: #ffffff;
+    --surface-2: #F7F4EE;
+    --border: #E6E0D5;
+    --text-primary: #191919;
+    --text-secondary: #5E5E5E;
+    --grid: #ECE8E1;
+    --axis: #C9C3B8;
+    --brand: #1F3B2D;
+    --brand-ink: #F7F2EA;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --good-text: #006c10;
+    --bad-text: #b3261e;
+    --warn-bg: #FFF4D6; --warn-ink: #7A5200;
+    --crit-bg: #FDE7E7; --crit-ink: #9E1C1C;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px -12px rgba(31,59,45,.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --page: #111111; --surface-1: #191919; --surface-2: #222222; --border: #2E2E2E;
+      --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2A2A2A; --axis: #444;
+      --brand: #9FC3AC; --brand-ink: #10241A;
+      --series-1: #338ced; --series-2: #e76624;
+      --good-text: #4cc95f; --bad-text: #f07a7a;
+      --warn-bg: #3A2F12; --warn-ink: #F5CF6B; --crit-bg: #3D1C1C; --crit-ink: #F49B9B;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+  .viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+
+  header { background: var(--brand); color: var(--brand-ink); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.05rem; }
+  .brand small { font-weight: 400; opacity: .75; margin-left: 4px; }
+  .top a { color: inherit; opacity: .85; font-size: .9rem; }
+
+  .titlebar { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 28px 0 20px; }
+  h1 { font-size: 1.6rem; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--text-secondary); margin: 2px 0 0; }
+  .filters { display: flex; gap: 10px; align-items: center; }
+  .filters label { color: var(--text-secondary); font-size: .88rem; }
+  select { font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+  .kpi { padding: 16px 18px; }
+  .kpi-label { color: var(--text-secondary); font-size: .85rem; display: block; }
+  .kpi-value { font-size: 1.85rem; font-weight: 650; letter-spacing: -.02em; display: block; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .kpi-delta { font-size: .82rem; color: var(--text-secondary); }
+  .up { color: var(--good-text); font-weight: 600; }
+  .down-bad { color: var(--bad-text); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .panel { padding: 18px 20px 14px; min-width: 0; }
+  .panel h2 { font-size: 1rem; margin: 0; }
+  .panel .q { color: var(--text-secondary); font-size: .86rem; margin: 2px 0 10px; }
+  .chart { position: relative; width: 100%; }
+  .chart svg { display: block; overflow: visible; }
+  .chart text { font-size: 12px; fill: var(--text-secondary); font-family: inherit; }
+  .chart .lbl { fill: var(--text-primary); font-weight: 600; }
+  .legend { display: flex; gap: 18px; font-size: .85rem; color: var(--text-primary); margin-bottom: 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  details.tv { margin-top: 6px; font-size: .85rem; }
+  details.tv summary { cursor: pointer; color: var(--text-secondary); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-secondary); font-weight: 500; font-size: .82rem; }
+  td.n, th.n { text-align: right; }
+
+  .tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: .85rem; box-shadow: 0 8px 24px rgba(0,0,0,.15); opacity: 0; transition: opacity .1s; white-space: nowrap; }
+  .tip b { display: block; }
+  .tip .row { display: flex; align-items: center; gap: 6px; }
+
+  .insights { margin-top: 14px; padding: 20px; }
+  .insights h2 { font-size: 1rem; margin: 0 0 12px; }
+  .ins-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 1100px) { .ins-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ins-grid { grid-template-columns: 1fr; } }
+  .ins { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
+  .ins p { margin: 0 0 8px; }
+  .ins .act { color: var(--text-secondary); margin: 0; font-size: .9rem; }
+  .ins .act b { color: var(--text-primary); }
+
+  .due { margin: 14px 0 40px; padding: 18px 20px; overflow-x: auto; }
+  .due-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .due h2 { font-size: 1rem; margin: 0; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+  .badge.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .badge.crit { background: var(--crit-bg); color: var(--crit-ink); }
+  .btn { font: inherit; font-size: .85rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--brand); background: transparent; color: var(--brand); cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--brand); color: var(--brand-ink); }
+  .btn.sent { border-color: var(--border); color: var(--good-text); background: transparent; cursor: default; }
+  footer { color: var(--text-secondary); font-size: .8rem; padding: 0 0 30px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <div class="wrap top">
+      <div class="brand">🐾 Bramble &amp; Bath <small>Studio Dashboard</small></div>
+      <a href="../landing/index.html">View website →</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="titlebar">
+      <div>
+        <h1>Good morning, Hannah</h1>
+        <p class="sub">KPIs for <b>November 2026</b>, compared with October · Updated Sat 5 Dec 2026</p>
+      </div>
+      <div class="filters">
+        <label for="period">Trend period</label>
+        <select id="period">
+          <option value="3">Last 3 months</option>
+          <option value="6">Last 6 months</option>
+          <option value="12" selected>Last 12 months</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="kpis" aria-label="Key numbers for November 2026">
+      <div class="card kpi"><span class="kpi-label">Revenue</span><span class="kpi-value">£4,610</span><span class="kpi-delta"><span class="up">▲ 5.0%</span> vs Oct</span></div>
+      <div class="card kpi"><span class="kpi-label">Grooms completed</span><span class="kpi-value">87</span><span class="kpi-delta"><span class="up">▲ 4</span> vs Oct</span></div>
+      <div class="card kpi"><span class="kpi-label">Average ticket</span><span class="kpi-value">£52.99</span><span class="kpi-delta"><span class="up">▲ £0.10</span> vs Oct</span></div>
+      <div class="card kpi"><span class="kpi-label">Rebook rate</span><span class="kpi-value">68%</span><span class="kpi-delta"><span class="up">▲ 4 pts</span> · target 70%</span></div>
+      <div class="card kpi"><span class="kpi-label">No-show rate</span><span class="kpi-value">4.6%</span><span class="kpi-delta"><span class="up">▼ 2 fewer</span> · target ≤3%</span></div>
+      <div class="card kpi"><span class="kpi-label">Clients overdue</span><span class="kpi-value">8</span><span class="kpi-delta"><span class="down-bad">⚠ ≈ £420</span> to recover</span></div>
+    </section>
+
+    <div class="grid">
+      <section class="card panel">
+        <h2>Monthly revenue</h2>
+        <p class="q">How is the business trending through the year?</p>
+        <div class="chart" id="c-revenue"></div>
+        <details class="tv"><summary>View as table</summary><div id="t-revenue"></div></details>
+      </section>
+
+      <section class="card panel">
+        <h2>Utilisation by weekday (November)</h2>
+        <p class="q">Which days have spare capacity? Share of the 6 daily slots booked.</p>
+        <div class="chart" id="c-weekday"></div>
+        <details class="tv"><summary>View as table</summary><div id="t-weekday"></div></details>
+      </section>
+
+      <section class="card panel">
+        <h2>Grooms: returning vs new clients</h2>
+        <p class="q">Are we keeping regulars and winning new ones?</p>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw" style="background:var(--series-1)"></i>Returning clients</span>
+          <span><i class="sw" style="background:var(--series-2)"></i>New clients</span>
+        </div>
+        <div class="chart" id="c-clients"></div>
+        <details class="tv"><summary>View as table</summary><div id="t-clients"></div></details>
+      </section>
+
+      <section class="card panel">
+        <h2>Revenue by service (November)</h2>
+        <p class="q">Which services earn the most?</p>
+        <div class="chart" id="c-services"></div>
+        <details class="tv"><summary>View as table</summary><div id="t-services"></div></details>
+      </section>
+    </div>
+
+    <section class="card insights">
+      <h2>What this means for you</h2>
+      <div class="ins-grid">
+        <div class="ins"><p><b>Mondays are only 54% full</b>, while Friday and Saturday are fully booked.</p><p class="act"><b>Try:</b> a Monday “puppy &amp; senior” session, and offer Saturday wait-list clients a Monday slot.</p></div>
+        <div class="ins"><p><b>8 regulars are overdue</b> — about £420 of grooms waiting to be booked.</p><p class="act"><b>Try:</b> send reminders below, and ask every client to book their next groom at pick-up.</p></div>
+        <div class="ins"><p><b>4 no-shows this month</b> (4.6%) cost roughly £210.</p><p class="act"><b>Try:</b> a £10 deposit for Saturday slots and a reminder text the day before.</p></div>
+        <div class="ins"><p><b>January was 28% below December</b> — the quietest month of the year.</p><p class="act"><b>Try:</b> promote a “New Year coat refresh” from mid-December to fill January early.</p></div>
+      </div>
+    </section>
+
+    <section class="card due">
+      <div class="due-head">
+        <h2>Due for a groom</h2>
+        <span class="sub">Past their usual rebook interval with nothing booked</span>
+      </div>
+      <table>
+        <thead><tr><th>Dog</th><th>Owner</th><th>Last groom</th><th class="n">Usual interval</th><th class="n">Weeks since</th><th>Status</th><th></th></tr></thead>
+        <tbody id="due-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="wrap">Portfolio demo · Bramble &amp; Bath is a fictional business · All figures are sample data · Reminder buttons do not send messages.</footer>
+  <div class="tip" id="tip" role="tooltip"></div>
+</div>
+
+<script>
+// ---------- Sample data ----------
+const months   = ['Dec 25','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const revenue  = [4420,3180,3350,3890,4210,4650,4980,5120,4870,4540,4390,4610];
+const grooms   = [84,62,65,75,80,88,93,95,91,86,83,87];
+const newCl    = [9,5,6,10,12,14,13,11,9,8,7,9];
+const returning = grooms.map((g,i) => g - newCl[i]);
+const weekdays = [['Mon',54],['Tue',92],['Wed',78],['Thu',85],['Fri',97],['Sat',100]];
+const services = [['Full Groom',2480],['Bath & Tidy',1020],['Hand-strip',540],['Puppy Intro',310],['Nail & Paw',260]];
+const TODAY = new Date('2026-12-05');
+const due = [
+  ['Bella','Cockapoo','Claire M.','2026-09-26',6],
+  ['Max','Labradoodle','Tom R.','2026-10-03',6],
+  ['Teddy','Shih Tzu','Anne P.','2026-09-12',8],
+  ['Luna','Cocker Spaniel','Priya S.','2026-10-10',6],
+  ['Archie','Bichon Frise','David K.','2026-10-17',6],
+  ['Daisy','West Highland Terrier','Margaret H.','2026-09-05',10],
+  ['Milo','Cavapoo','Ellie W.','2026-10-17',6],
+  ['Rosie','Golden Retriever','Gareth L.','2026-09-19',10],
+];
+
+// ---------- Helpers ----------
+const NS = 'http://www.w3.org/2000/svg';
+const gbp = v => '£' + v.toLocaleString('en-GB');
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function niceMax(v, ticks = 4) {
+  const raw = v / ticks, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw);
+  return { max: step * ticks, step };
+}
+// Rounded data-end (4px) anchored to the baseline
+function vBar(x, y, w, h, r = 4) {
+  r = Math.min(r, h, w / 2);
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+}
+function hBar(x, y, w, h, r = 4) {
+  r = Math.min(r, w, h / 2);
+  return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
+}
+const tip = document.getElementById('tip');
+function showTip(html, x, y) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect();
+  let left = x + 14, top = y - r.height - 10;
+  if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+  if (top < 8) top = y + 16;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+}
+const hideTip = () => tip.style.opacity = 0;
+function centerOf(node) { const b = node.getBoundingClientRect(); return [b.left + b.width / 2, b.top]; }
+function table(id, head, rows) {
+  document.getElementById(id).innerHTML =
+    `<table><thead><tr>${head.map((h, i) => `<th class="${i ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>` +
+    rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? 'n' : ''}">${c}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
+}
+function yGrid(svg, m, W, H, max, step, fmt) {
+  for (let v = 0; v <= max + 1e-9; v += step) {
+    const y = m.t + (H - m.t - m.b) * (1 - v / max);
+    el('line', { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: v === 0 ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1 }, svg);
+    el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end' }, svg).textContent = fmt(v);
+  }
+}
+
+// ---------- Line chart: monthly revenue ----------
+function lineChart(id, labels, values) {
+  const box = document.getElementById(id); box.innerHTML = '';
+  const W = box.clientWidth, H = 250, m = { l: 52, r: 56, t: 14, b: 30 };
+  const svg = el('svg', { width: W, height: H, role: 'img', tabindex: 0, 'aria-label': 'Line chart of monthly revenue. Use left and right arrow keys to read values.' }, box);
+  const { max, step } = niceMax(Math.max(...values));
+  yGrid(svg, m, W, H, max, step, v => '£' + (v / 1000) + 'k');
+  const n = values.length, sx = i => m.l + (W - m.l - m.r) * (n === 1 ? .5 : i / (n - 1));
+  const sy = v => m.t + (H - m.t - m.b) * (1 - v / max);
+  labels.forEach((l, i) => {
+    if (n > 8 && i % 2) return;
+    el('text', { x: sx(i), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = l;
+  });
+  el('path', { d: values.map((v, i) => (i ? 'L' : 'M') + sx(i) + ',' + sy(v)).join(''), fill: 'none', stroke: 'var(--series-1)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+  // Direct label on the latest point only
+  const li = n - 1;
+  el('circle', { cx: sx(li), cy: sy(values[li]), r: 4, fill: 'var(--series-1)', stroke: 'var(--surface-1)', 'stroke-width': 2 }, svg);
+  el('text', { x: sx(li) + 8, y: sy(values[li]) + 4, class: 'lbl' }, svg).textContent = gbp(values[li]);
+  // Hover layer
+  const cross = el('line', { y1: m.t, y2: H - m.b, stroke: 'var(--axis)', 'stroke-width': 1, opacity: 0 }, svg);
+  const dot = el('circle', { r: 5, fill: 'var(--series-1)', stroke: 'var(--surface-1)', 'stroke-width': 2, opacity: 0 }, svg);
+  const hit = el('rect', { x: m.l - 10, y: 0, width: W - m.l - m.r + 20, height: H, fill: 'transparent' }, svg);
+  let cur = li;
+  function show(i, cx, cy) {
+    cur = i;
+    cross.setAttribute('x1', sx(i)); cross.setAttribute('x2', sx(i)); cross.setAttribute('opacity', 1);
+    dot.setAttribute('cx', sx(i)); dot.setAttribute('cy', sy(values[i])); dot.setAttribute('opacity', 1);
+    const prev = i > 0 ? values[i - 1] : null;
+    const d = prev ? ((values[i] - prev) / prev * 100).toFixed(1) : null;
+    showTip(`<b>${labels[i]}</b>${gbp(values[i])}${d !== null ? ` <span style="color:var(--text-secondary)">(${d > 0 ? '+' : ''}${d}% vs prev.)</span>` : ''}`, cx, cy);
+  }
+  function hide() { cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); hideTip(); }
+  hit.addEventListener('mousemove', e => {
+    const x = e.clientX - svg.getBoundingClientRect().left;
+    const i = Math.max(0, Math.min(n - 1, Math.round((x - m.l) / ((W - m.l - m.r) / Math.max(1, n - 1)))));
+    show(i, e.clientX, e.clientY);
+  });
+  hit.addEventListener('mouseleave', hide);
+  svg.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const i = Math.max(0, Math.min(n - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+    const r = svg.getBoundingClientRect();
+    show(i, r.left + sx(i), r.top + sy(values[i]));
+  });
+  svg.addEventListener('focus', () => { const r = svg.getBoundingClientRect(); show(cur, r.left + sx(cur), r.top + sy(values[cur])); });
+  svg.addEventListener('blur', hide);
+}
+
+// ---------- Vertical bar: weekday utilisation ----------
+function barChart(id, data) {
+  const box = document.getElementById(id); box.innerHTML = '';
+  const W = box.clientWidth, H = 250, m = { l: 44, r: 10, t: 22, b: 30 };
+  const svg = el('svg', { width: W, height: H, role: 'img', 'aria-label': 'Bar chart of slot utilisation by weekday' }, box);
+  yGrid(svg, m, W, H, 100, 25, v => v + '%');
+  const band = (W - m.l - m.r) / data.length, bw = Math.min(44, band * .55);
+  data.forEach(([d, v], i) => {
+    const x = m.l + band * i + (band - bw) / 2, h = (H - m.t - m.b) * v / 100, y = H - m.b - h;
+    const bar = el('path', { d: vBar(x, y, bw, h), fill: 'var(--series-1)', tabindex: 0, 'aria-label': `${d}: ${v}% booked` }, svg);
+    el('text', { x: x + bw / 2, y: y - 6, 'text-anchor': 'middle', class: 'lbl' }, svg).textContent = v + '%';
+    el('text', { x: x + bw / 2, y: H - 8, 'text-anchor': 'middle' }, svg).textContent = d;
+    const hit = el('rect', { x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: 'transparent' }, svg);
+    const html = `<b>${d}</b>${v}% of slots booked · ${Math.round(v / 100 * 6 * 4.3)} of ${Math.round(6 * 4.3)} slots`;
+    hit.addEventListener('mousemove', e => showTip(html, e.clientX, e.clientY));
+    hit.addEventListener('mouseleave', hideTip);
+    bar.addEventListener('focus', () => showTip(html, ...centerOf(bar)));
+    bar.addEventListener('blur', hideTip);
+  });
+}
+
+// ---------- Stacked columns: returning + new ----------
+function stackedChart(id, labels, a, b) {
+  const box = document.getElementById(id); box.innerHTML = '';
+  const W = box.clientWidth, H = 230, m = { l: 40, r: 10, t: 12, b: 30 };
+  const svg = el('svg', { width: W, height: H, role: 'img', 'aria-label': 'Stacked column chart of grooms by returning and new clients per month' }, box);
+  const { max, step } = niceMax(Math.max(...a.map((v, i) => v + b[i])));
+  yGrid(svg, m, W, H, max, step, v => v);
+  const n = labels.length, band = (W - m.l - m.r) / n, bw = Math.min(30, band * .6);
+  const sh = v => (H - m.t - m.b) * v / max;
+  labels.forEach((l, i) => {
+    const x = m.l + band * i + (band - bw) / 2;
+    const h1 = sh(a[i]), y1 = H - m.b - h1;
+    const h2 = Math.max(0, sh(b[i]) - 2), y2 = y1 - 2 - h2; // 2px surface gap
+    el('rect', { x, y: y1, width: bw, height: h1, fill: 'var(--series-1)' }, svg);
+    const top = el('path', { d: vBar(x, y2, bw, h2), fill: 'var(--series-2)', tabindex: 0, 'aria-label': `${l}: ${a[i]} returning, ${b[i]} new` }, svg);
+    if (n <= 8 || i % 2 === 0) el('text', { x: x + bw / 2, y: H - 8, 'text-anchor': 'middle' }, svg).textContent = l;
+    const html = `<b>${l}</b><span class="row"><i class="sw" style="background:var(--series-1)"></i>Returning: ${a[i]}</span><span class="row"><i class="sw" style="background:var(--series-2)"></i>New: ${b[i]}</span><span style="color:var(--text-secondary)">Total: ${a[i] + b[i]} grooms</span>`;
+    const hit = el('rect', { x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: 'transparent' }, svg);
+    hit.addEventListener('mousemove', e => showTip(html, e.clientX, e.clientY));
+    hit.addEventListener('mouseleave', hideTip);
+    top.addEventListener('focus', () => showTip(html, ...centerOf(top)));
+    top.addEventListener('blur', hideTip);
+  });
+}
+
+// ---------- Horizontal bar: revenue by service ----------
+function hBarChart(id, data) {
+  const box = document.getElementById(id); box.innerHTML = '';
+  const rowH = 40, W = box.clientWidth, m = { l: 96, r: 64, t: 4, b: 4 }, H = m.t + m.b + rowH * data.length;
+  const svg = el('svg', { width: W, height: H, role: 'img', 'aria-label': 'Horizontal bar chart of revenue by service' }, box);
+  const max = Math.max(...data.map(d => d[1])), total = data.reduce((s, d) => s + d[1], 0);
+  el('line', { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b, stroke: 'var(--axis)' }, svg);
+  data.forEach(([s, v], i) => {
+    const y = m.t + rowH * i + 9, h = rowH - 18, w = (W - m.l - m.r) * v / max;
+    el('text', { x: m.l - 10, y: y + h / 2 + 4, 'text-anchor': 'end' }, svg).textContent = s;
+    const bar = el('path', { d: hBar(m.l, y, w, h), fill: 'var(--series-1)', tabindex: 0, 'aria-label': `${s}: ${gbp(v)}` }, svg);
+    el('text', { x: m.l + w + 8, y: y + h / 2 + 4, class: 'lbl' }, svg).textContent = gbp(v);
+    const html = `<b>${s}</b>${gbp(v)} · ${Math.round(v / total * 100)}% of revenue`;
+    const hit = el('rect', { x: 0, y: m.t + rowH * i, width: W, height: rowH, fill: 'transparent' }, svg);
+    hit.addEventListener('mousemove', e => showTip(html, e.clientX, e.clientY));
+    hit.addEventListener('mouseleave', hideTip);
+    bar.addEventListener('focus', () => showTip(html, ...centerOf(bar)));
+    bar.addEventListener('blur', hideTip);
+  });
+}
+
+// ---------- Render ----------
+function render() {
+  const p = +document.getElementById('period').value;
+  const L = months.slice(-p), R = revenue.slice(-p), A = returning.slice(-p), B = newCl.slice(-p);
+  lineChart('c-revenue', L, R);
+  stackedChart('c-clients', L, A, B);
+  barChart('c-weekday', weekdays);
+  hBarChart('c-services', services);
+  table('t-revenue', ['Month', 'Revenue', 'Grooms'], L.map((l, i) => [l, gbp(R[i]), grooms.slice(-p)[i]]));
+  table('t-clients', ['Month', 'Returning', 'New', 'Total'], L.map((l, i) => [l, A[i], B[i], A[i] + B[i]]));
+  table('t-weekday', ['Day', 'Utilisation'], weekdays.map(([d, v]) => [d, v + '%']));
+  table('t-services', ['Service', 'Revenue'], services.map(([s, v]) => [s, gbp(v)]));
+}
+
+// Due-for-a-groom table
+const rows = due.map(([dog, breed, owner, last, interval]) => {
+  const weeks = Math.floor((TODAY - new Date(last)) / (7 * 864e5));
+  return { dog, breed, owner, last, interval, weeks, over: weeks - interval };
+}).sort((x, y) => y.over - x.over);
+document.getElementById('due-body').innerHTML = rows.map(r => `
+  <tr>
+    <td><b>${r.dog}</b><br><span style="color:var(--text-secondary);font-size:.82rem">${r.breed}</span></td>
+    <td>${r.owner}</td>
+    <td>${new Date(r.last).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</td>
+    <td class="n">${r.interval} wks</td>
+    <td class="n">${r.weeks} wks</td>
+    <td>${r.over >= 3
+      ? `<span class="badge crit">⚠ ${r.over} wks overdue</span>`
+      : `<span class="badge warn">● ${r.over} wk${r.over > 1 ? 's' : ''} overdue</span>`}</td>
+    <td><button class="btn" data-dog="${r.dog}">Send reminder</button></td>
+  </tr>`).join('');
+document.getElementById('due-body').addEventListener('click', e => {
+  const b = e.target.closest('button.btn:not(.sent)');
+  if (!b) return;
+  b.textContent = '✓ Reminder sent'; b.classList.add('sent');
+  b.setAttribute('aria-label', `Reminder sent for ${b.dataset.dog} (demo)`);
+});
+
+document.getElementById('period').addEventListener('change', render);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120); });
+render();
+</script>
+</body>
+</html>
